@@ -1,0 +1,93 @@
+{
+  "name": "@tradejs/plugin-ccxt",
+  "version": "0.1.0",
+  "description": "Read closed BTCUSDT perpetual candles from OKX through CCXT in TradeJS.",
+  "type": "module",
+  "packageManager": "yarn@4.13.0",
+  "engines": {
+    "node": "24.x"
+  },
+  "keywords": [
+    "tradejs",
+    "ccxt",
+    "typescript",
+    "market-data"
+  ],
+  "homepage": "https://tradejs.dev/marketplace/ccxt",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/TradeJS-Dev/TradeJS-Plugin-CCXT.git"
+  },
+  "bugs": {
+    "url": "https://github.com/TradeJS-Dev/TradeJS-Plugin-CCXT/issues"
+  },
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "README.ru.md"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "sideEffects": false,
+  "dependencies": {
+    "ccxt": "4.5.99"
+  },
+  "peerDependencies": {
+    "@tradejs/core": "^3.1.30",
+    "@tradejs/types": "^3.1.30"
+  },
+  "devDependencies": {
+    "@tradejs/core": "^3.1.30",
+    "@tradejs/types": "^3.1.30",
+    "@types/node": "^24",
+    "prettier": "^3.6.2",
+    "tsup": "^8.5.1",
+    "typescript": "^5.9.2"
+  },
+  "scripts": {
+    "build": "tsup src/index.ts --format esm,cjs --target node24 --dts --clean",
+    "test": "node --test --test-concurrency=1 test/*.test.mjs",
+    "typecheck": "tsc --noEmit",
+    "prepack": "yarn build",
+    "prettify": "prettier --write .",
+    "format:check": "prettier --check .",
+    "checks": "yarn format:check && yarn typecheck && yarn build && yarn test"
+  },
+  "license": "MIT",
+  "author": "aleksnick (https://github.com/aleksnick)",
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "prettier": {
+    "singleQuote": true
+  },
+  "tradejsMarketplace": {
+    "name": "CCXT",
+    "kind": "connectors",
+    "summary": {
+      "en": "Read closed BTCUSDT perpetual candles from OKX through CCXT in TradeJS.",
+      "ru": "Загружает через CCXT закрытые свечи бессрочного контракта BTCUSDT с OKX."
+    },
+    "detail": {
+      "en": "Register the read-only CCXTOKX connector and select ccxtokx. The connector uses the OKX public candle endpoint through CCXT. It keeps only confirmed candles, sorts and deduplicates results and rejects gaps. The base volume is in BTC and turnover is in USDT.",
+      "ru": "Зарегистрируйте коннектор CCXTOKX и выберите ccxtokx. Через CCXT он получает публичные свечи OKX, оставляет подтверждённые, упорядочивает по времени, убирает повторы и сообщает о пропусках. Объём указан в BTC, оборот — в USDT."
+    },
+    "instructions": {
+      "en": "Read five closed one-minute bars from OKX with no exchange account. Times are UTC milliseconds. The end boundary excludes any candle still open at that time.",
+      "ru": "Загрузите пять закрытых минутных свечей OKX без ключей биржи. Время указано в миллисекундах UTC. Свеча, которая ещё не закрылась к концу интервала, исключается."
+    },
+    "example": "node --input-type=module <<'JS'\nimport { connectorEntries } from '@tradejs/plugin-ccxt';\nconst okx = await connectorEntries[0].creator({userName: 'demo'});\nconst end = Math.floor(Date.now() / 60000) * 60000 - 60000;\nconsole.table(await okx.kline({symbol: 'BTCUSDT', interval: '1', start: end - 300000, end}));\nJS",
+    "limit": {
+      "en": "This release supports BTC-USDT-SWAP at 1, 3, 5, 15, 30 and 60 minutes only. Use explicit symbols. It does not expose account data, an exchange-wide ticker feed or trading.",
+      "ru": "Версия поддерживает только BTC-USDT-SWAP и интервалы 1, 3, 5, 15, 30 и 60 минут. Указывайте тикер явно. Нет доступа к счёту, общему списку котировок биржи и торговле."
+    }
+  }
+}
