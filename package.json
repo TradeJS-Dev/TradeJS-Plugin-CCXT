@@ -1,6 +1,6 @@
 {
   "name": "@tradejs/plugin-ccxt",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Read closed BTCUSDT perpetual candles from OKX through CCXT in TradeJS.",
   "type": "module",
   "packageManager": "yarn@4.13.0",
